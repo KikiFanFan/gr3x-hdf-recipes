@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>GR IIIx HDF 參數速查手冊</title>
-  <meta name="description" content="Ricoh GR IIIx HDF 直出參數配方速查工具，支援離線使用與 U1/U2/U3 轉盤管理" />
+  <meta name="description" content="Ricoh GR IIIx HDF 直出參數配方速查工具，支援真實實拍封面、離線使用與 U1/U2/U3 轉盤管理" />
   <meta name="theme-color" content="#111214" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
@@ -82,8 +82,8 @@
       border: 1px solid var(--border); color: var(--muted);
     }
     h1 { margin: 6px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
-    button {
-      font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer;
+    button, a.btn-link {
+      font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; text-decoration: none;
     }
     .btn-primary {
       background: var(--accent); color: var(--accent-fg);
@@ -100,12 +100,12 @@
     .btn-secondary {
       background: var(--secondary); color: var(--text);
       padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      min-height: 40px;
+      min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-outline {
       background: var(--card); border: 1px solid var(--border); color: var(--muted);
       padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 500;
-      min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+      min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .dial-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
@@ -122,14 +122,6 @@
       font-size: 13px; font-weight: 600; margin-top: 4px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .install-banner {
-      margin: 12px 16px 0; padding: 12px 14px; border-radius: 14px;
-      background: color-mix(in srgb, var(--accent) 12%, var(--card));
-      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-      font-size: 13px; line-height: 1.5;
-    }
-    .install-banner strong { color: var(--accent); }
     .controls { padding: 14px 16px 6px; display: flex; flex-direction: column; gap: 10px; }
     .search-wrap { position: relative; }
     .search-wrap span { position: absolute; left: 12px; top: 11px; font-size: 15px; color: var(--muted); }
@@ -146,14 +138,36 @@
       background: var(--card); border: 1px solid var(--border); color: var(--muted);
     }
     .tab.active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 700; }
-    main { padding: 8px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    main { padding: 8px 16px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px; display: flex; flex-direction: column; gap: 9px; cursor: pointer;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
     }
     .card:active { background: var(--card-hover); }
+    .card-cover {
+      width: 100%; aspect-ratio: 16 / 9; background: var(--secondary);
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .card-cover img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .card-cover-empty {
+      font-size: 13px; color: var(--muted); text-align: center; padding: 12px;
+    }
+    .card-cover-badge {
+      position: absolute; top: 10px; left: 10px;
+      display: flex; gap: 6px; align-items: center;
+    }
+    .card-cover-hdf {
+      position: absolute; top: 10px; right: 10px;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      background: rgba(17,18,20,0.72); border-radius: 8px; padding: 2px;
+    }
+    .card-content {
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+    }
     .card-title { font-size: 17px; font-weight: 700; margin: 0; }
-    .card-sub { font-size: 14px; color: var(--muted); margin: 3px 0 0; }
+    .card-sub { font-size: 14px; color: var(--muted); margin: 2px 0 0; }
     .card-desc { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; }
     .card-foot {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -162,11 +176,11 @@
     }
     .pill-best {
       padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 700; white-space: nowrap;
-      background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent);
     }
     .pill-tweak {
       padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 700; white-space: nowrap;
-      background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn);
+      background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn);
     }
     .pill-off {
       padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; white-space: nowrap;
@@ -178,49 +192,24 @@
 
     /* Bottom Thumb-Friendly Action Bar */
     .bottom-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 30;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       background: color-mix(in srgb, var(--bg) 94%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 10px 16px calc(10px + var(--safe-bottom));
     }
     .bottom-bar-inner {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      gap: 10px;
-      align-items: center;
+      max-width: 480px; margin: 0 auto; display: flex; gap: 10px; align-items: center;
     }
     .btn-theme-wide {
-      flex: 0 0 auto;
-      min-height: 46px;
-      padding: 0 16px;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      flex: 0 0 auto; min-height: 46px; padding: 0 16px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-add-wide {
-      flex: 1;
-      min-height: 46px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: var(--accent-fg);
-      font-size: 15px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      flex: 1; min-height: 46px; border-radius: 12px;
+      background: var(--accent); color: var(--accent-fg);
+      font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
 
     /* Modal Sheet */
@@ -232,7 +221,7 @@
     .modal-bg.open { display: flex; }
     @media (min-width: 640px) { .modal-bg { align-items: center; } }
     .sheet {
-      width: 100%; max-width: 480px; max-height: 86dvh;
+      width: 100%; max-width: 480px; max-height: 88dvh;
       background: var(--bg); border-top: 1px solid var(--border);
       border-radius: 20px 20px 0 0; display: flex; flex-direction: column; overflow: hidden;
       padding-bottom: var(--safe-bottom);
@@ -246,6 +235,20 @@
     .sheet-foot {
       padding: 12px 16px; background: var(--card); border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .detail-photo-box {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--card);
+    }
+    .detail-photo-stage {
+      width: 100%; aspect-ratio: 3 / 2; background: var(--secondary);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .detail-photo-stage img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .detail-photo-actions {
+      padding: 10px 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      border-top: 1px solid var(--border);
     }
     .box {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
@@ -308,14 +311,6 @@
       <div class="dial-grid" id="dialBar"></div>
     </header>
 
-    <div id="installBanner" class="install-banner hidden">
-      <div>
-        <strong>安裝到手機桌面：</strong><br />
-        iPhone 點 Safari 底部「分享」→「加入主畫面」；Android 點右上角選單 →「安裝應用程式」，之後沒網路也能離線速查！
-      </div>
-      <button id="closeInstall" style="color:var(--muted);font-size:18px;padding:4px 6px;">✕</button>
-    </div>
-
     <section class="controls">
       <div class="search-wrap">
         <span>🔍</span>
@@ -335,7 +330,7 @@
         </label>
         <button id="btnReset" class="btn-outline">重設預設</button>
       </div>
-      <p class="muted-xs">離線可用 · 自訂配方與 U1–U3 指派自動儲存在手機本機</p>
+      <p class="muted-xs">點進配方可更換成自己的 GR IIIx 實拍照，或直連原站看更多範例</p>
     </footer>
   </div>
 
@@ -346,6 +341,9 @@
       <button id="btnAdd" class="btn-add-wide">＋ 新增自訂配方</button>
     </div>
   </nav>
+
+  <!-- Hidden file input for changing recipe photo -->
+  <input id="photoPicker" type="file" accept="image/*" class="hidden" />
 
   <!-- Detail Sheet -->
   <div id="detailModal" class="modal-bg">
@@ -379,6 +377,21 @@
         <div class="field">
           <label>配方名稱 *</label>
           <input required name="name" placeholder="例如：晴天日系負片" />
+        </div>
+        <div class="field">
+          <label>參考照片（選填：從相簿挑實拍照，或貼圖片網址）</label>
+          <div style="display:flex;gap:8px;margin-bottom:6px;">
+            <label class="btn-secondary" style="cursor:pointer;flex:1;">
+              📷 從手機相簿選圖
+              <input id="addPhotoFile" type="file" accept="image/*" class="hidden" />
+            </label>
+            <span id="addPhotoStatus" style="font-size:12px;color:var(--muted);align-self:center;">未選擇</span>
+          </div>
+          <input name="photoUrl" placeholder="或貼上網路範例圖片網址 https://..." />
+        </div>
+        <div class="field">
+          <label>原配方網站連結（選填）</label>
+          <input name="sourceUrl" placeholder="https://ricohcookbook.com/recipe/..." />
         </div>
         <div class="grid-2">
           <div class="field">
@@ -448,6 +461,9 @@
         hdfFit: 'best',
         hdfNote: '開 HDF 拍咖啡廳、黃昏、人像極自然；開 HDF 時 EV 建議壓在 -0.3 ~ 0。',
         desc: '柔和耐看、高光過渡自然，自動白平衡微暖，晴天陰天室內都好用。',
+        photoUrl: 'https://i.ytimg.com/vi/HVi19Ycr-0Y/maxresdefault.jpg',
+        sourceUrl: 'https://ricohrecipes.com/the-analog-collection/',
+        sourceName: 'Ricoh Recipes / Reggie',
         params: { sat: 2, hue: 0, key: 0, con: 3, conH: -4, conS: -1, sharp: 1, shade: 0, clarity: 0 },
         wb: '自動 (AWB)', wbAB: 6, wbGM: 0,
         hl: '自動 (Auto)', sh: '中 (Medium)', ev: '-0.3 ~ +0.3', metering: '多重 / 高光加權'
@@ -461,6 +477,9 @@
         hdfFit: 'best',
         hdfNote: '暖金底片感與 HDF 光暈非常搭！夜間街燈與晴天逆光開 HDF 建議搭配高光加權測光。',
         desc: '社群超高人氣的暖調彩色負片，色彩飽滿有底片厚重感，適合日常街拍與陽光場景。',
+        photoUrl: 'https://ricohcookbook.com/photos/thumbs/5046c2c4-4571-4bf1-a562-2a4a2f7f5778/aa886fe4-4000-4441-978a-3a078ecde235.webp',
+        sourceUrl: 'https://ricohcookbook.com/recipe/bennet-800',
+        sourceName: 'RicohCookBook',
         params: { sat: 3, hue: -1, key: 0, con: 2, conH: -2, conS: -4, sharp: 0, shade: 0, clarity: -1 },
         wb: '自動 (AWB)', wbAB: 14, wbGM: 2,
         hl: '開 (On)', sh: '關 (Off)', ev: '-0.3 ~ +0.3', metering: '多重 / 高光加權'
@@ -474,6 +493,9 @@
         hdfFit: 'best',
         hdfNote: '本身高對比 (+4) 與高清晰 (+4)，開 HDF 剛好中和數碼銳利感，夕陽與陽光街拍超毒！',
         desc: '模擬柯達 Royal Supra / Royal Gold 暖金色調，晴天戶外與黃昏表現極具電影感。',
+        photoUrl: 'https://ricohrecipes.com/wp-content/uploads/2021/08/51393087258_940a05b119_c.jpg',
+        sourceUrl: 'https://ricohcookbook.com/recipe/royal-supra',
+        sourceName: 'RicohCookBook / Ricoh Recipes',
         params: { sat: 2, hue: -4, key: 1, con: 4, conH: -4, conS: -3, sharp: 1, shade: 0, clarity: 4 },
         wb: '陰影 (Shade)', wbAB: -6, wbGM: 4,
         hl: '開 (On)', sh: '高 (High)', ev: '0 ~ +0.3 (開HDF減0.3)', metering: '高光加權'
@@ -487,6 +509,9 @@
         hdfFit: 'tweak',
         hdfNote: '原配方建議 +0.3~+1 EV，但開啟 HDF 時建議改回 0 ~ -0.3 EV，避免亮部泛白。',
         desc: '經典柯達正片發色，色彩濃郁紮實，適合色彩鮮明的城市街頭。',
+        photoUrl: 'https://ricohcookbook.com/cards/kodak-chrome.AmxaI6knZAjG.jpg',
+        sourceUrl: 'https://ricohcookbook.com/recipe/kodak-chrome',
+        sourceName: 'RicohCookBook',
         params: { sat: 3, hue: -1, key: -2, con: -2, conH: 2, conS: -4, sharp: 1, shade: 0, clarity: 2 },
         wb: '日光 (Daylight)', wbAB: 10, wbGM: 4,
         hl: '開 (On)', sh: '低 (Low)', ev: '+0.3 ~ +1.0 (開HDF降為0)', metering: '多重測光'
@@ -500,6 +525,9 @@
         hdfFit: 'off',
         hdfNote: '原本就是低飽和低對比，開 HDF 容易偏灰霧；建議關 HDF 拍攝，或開 HDF 時把對比拉到 0~+1。',
         desc: '溫柔克制的低彩度沖印底片感，適合日常靜物、生活紀錄與清淡人像。',
+        photoUrl: '',
+        sourceUrl: 'https://ricohcookbook.com/recipe/natural-negative',
+        sourceName: 'RicohCookBook',
         params: { sat: -2, hue: 2, key: -1, con: -2, conH: 3, conS: -4, sharp: 1, shade: -1, clarity: 2 },
         wb: '日光 (Daylight)', wbAB: 8, wbGM: 2,
         hl: '開 (On)', sh: '低 (Low)', ev: '+0.3 ~ +0.7', metering: '多重測光'
@@ -513,6 +541,9 @@
         hdfFit: 'best',
         hdfNote: '高反差黑白 + HDF 光暈 + 顆粒 2，夜間路燈與剪影街拍張力爆表！',
         desc: 'GR 靈魂之一的硬派高反差黑白，帶底片顆粒感，適合光影線條與街頭人文。',
+        photoUrl: '',
+        sourceUrl: 'https://ricohcookbook.com/recipe/bw-film',
+        sourceName: 'RicohCookBook',
         params: { sat: null, hue: null, key: 1, con: 4, conH: 2, conS: 3, sharp: 0, shade: 0, clarity: -2, grain: 2 },
         wb: '陰天 (Cloudy)', wbAB: 10, wbGM: 10,
         hl: '開 (On)', sh: '低 (Low)', ev: '-0.3 ~ +0.3', metering: '高光加權'
@@ -524,11 +555,107 @@
     const K_SLOTS = 'gr3x_hdf_pwa_slots_v1';
     const K_THEME = 'gr3x_hdf_pwa_theme_v1';
 
-    let recipes = JSON.parse(localStorage.getItem(K_RECIPES) || 'null') || JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+    // IndexedDB for local user-uploaded photos (offline safe, large quota)
+    const DB_NAME = 'gr3x_hdf_photos_db';
+    const STORE_NAME = 'photos';
+    let photoMap = {}; // id -> dataURL
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadAllLocalPhotos() {
+      try {
+        const db = await openDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const map = {};
+          const cursorReq = store.openCursor();
+          cursorReq.onsuccess = (e) => {
+            const c = e.target.result;
+            if (c) { map[c.key] = c.value; c.continue(); }
+            else resolve(map);
+          };
+          cursorReq.onerror = () => resolve({});
+        });
+      } catch { return {}; }
+    }
+
+    async function saveLocalPhoto(id, dataUrl) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(dataUrl, id);
+        tx.oncomplete = () => { photoMap[id] = dataUrl; resolve(); };
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteLocalPhoto(id) {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => { delete photoMap[id]; resolve(); };
+      });
+    }
+
+    function compressImageFile(file, maxW = 900, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Merge new default fields (photoUrl, sourceUrl) into existing saved recipes
+    function loadRecipes() {
+      const saved = JSON.parse(localStorage.getItem(K_RECIPES) || 'null');
+      if (!saved) return JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+      return saved.map(r => {
+        const def = DEFAULT_RECIPES.find(d => d.id === r.id);
+        if (!def) return r;
+        return {
+          ...def,
+          ...r,
+          photoUrl: r.photoUrl !== undefined ? r.photoUrl : def.photoUrl,
+          sourceUrl: r.sourceUrl || def.sourceUrl,
+          sourceName: r.sourceName || def.sourceName
+        };
+      });
+    }
+
+    let recipes = loadRecipes();
     let slots = JSON.parse(localStorage.getItem(K_SLOTS) || 'null') || JSON.parse(JSON.stringify(DEFAULT_SLOTS));
     let activeFilter = 'all';
     let searchQuery = '';
     let currentDetailId = null;
+    let pendingAddPhotoData = null;
+
+    function getDisplayPhoto(r) {
+      return photoMap[r.id] || r.photoUrl || '';
+    }
 
     function applyTheme(mode) {
       document.documentElement.classList.toggle('light', mode === 'light');
@@ -536,19 +663,9 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', mode === 'light' ? '#f6f6f4' : '#111214');
       localStorage.setItem(K_THEME, mode);
     }
-    const savedTheme = localStorage.getItem(K_THEME) || 'dark';
-    applyTheme(savedTheme);
+    applyTheme(localStorage.getItem(K_THEME) || 'dark');
     document.getElementById('btnTheme').addEventListener('click', () => {
       applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
-    });
-
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (!isStandalone && !localStorage.getItem('gr3x_hide_install')) {
-      document.getElementById('installBanner').classList.remove('hidden');
-    }
-    document.getElementById('closeInstall').addEventListener('click', () => {
-      document.getElementById('installBanner').classList.add('hidden');
-      localStorage.setItem('gr3x_hide_install', '1');
     });
 
     function saveState() {
@@ -629,22 +746,34 @@
       }
       el.innerHTML = list.map(r => {
         const s = getSlot(r.id);
+        const photo = getDisplayPhoto(r);
         return `
           <article class="card" data-open="${r.id}">
-            <div class="row" style="align-items:flex-start;">
-              <div style="min-width:0;">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <h3 class="card-title">${r.name}</h3>
+            ${photo ? `
+              <div class="card-cover">
+                <img src="${photo}" alt="${r.name}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                <div class="card-cover-badge">
                   ${s ? `<span class="badge-primary">${s}</span>` : ''}
                 </div>
-                <p class="card-sub">${r.effect} · ${r.tag}</p>
+                <div class="card-cover-hdf">${hdfBadge(r.hdfFit)}</div>
               </div>
-              ${hdfBadge(r.hdfFit)}
-            </div>
-            <p class="card-desc">${r.desc}</p>
-            <div class="card-foot">
-              <span>WB: ${r.wb} (${fmtWB(r.wbAB, r.wbGM)})</span>
-              <span>EV ${r.ev.split(' ')[0]}</span>
+            ` : ''}
+            <div class="card-content">
+              <div class="row" style="align-items:flex-start;">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <h3 class="card-title">${r.name}</h3>
+                    ${(!photo && s) ? `<span class="badge-primary">${s}</span>` : ''}
+                  </div>
+                  <p class="card-sub">${r.effect} · ${r.tag}</p>
+                </div>
+                ${!photo ? hdfBadge(r.hdfFit) : ''}
+              </div>
+              <p class="card-desc">${r.desc}</p>
+              <div class="card-foot">
+                <span>WB: ${r.wb} (${fmtWB(r.wbAB, r.wbGM)})</span>
+                <span>EV ${r.ev.split(' ')[0]}</span>
+              </div>
             </div>
           </article>
         `;
@@ -690,7 +819,23 @@
       document.getElementById('detailTitle').textContent = r.name;
       document.getElementById('detailSub').textContent = `${r.effect} · ${r.tag}`;
       const p = r.params;
+      const photo = getDisplayPhoto(r);
+
       document.getElementById('detailBody').innerHTML = `
+        <div class="detail-photo-box">
+          <div class="detail-photo-stage" id="detailPhotoStage">
+            ${photo
+              ? `<img src="${photo}" alt="${r.name}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=card-cover-empty>此網路範例圖目前無法載入<br>可點下方看原站實拍，或從手機相簿選取你的實拍照</div>'" />`
+              : `<div class="card-cover-empty">尚未設定封面實拍照<br>可點下方看原站實拍，或直接從手機相簿換成你的實拍照</div>`
+            }
+          </div>
+          <div class="detail-photo-actions">
+            <button id="btnPickPhoto" class="btn-secondary" style="flex:1;">📷 換成相簿實拍照</button>
+            <button id="btnPasteUrl" class="btn-outline">🔗 貼圖片網址</button>
+            ${r.sourceUrl ? `<a class="btn-outline btn-link" href="${r.sourceUrl}" target="_blank" rel="noopener">原站實拍 ↗</a>` : ''}
+          </div>
+        </div>
+
         <div class="box">
           <div class="row" style="margin-bottom:8px;">
             <span style="font-size:14px;font-weight:700;">HDF 實拍建議</span>
@@ -698,6 +843,7 @@
           </div>
           <p class="card-desc">${r.hdfNote || r.desc}</p>
         </div>
+
         <div class="box">
           <div class="box-title">1. 影像控制微調（依 GR IIIx 選單順序）</div>
           ${sliderRow('飽和度', p.sat)}
@@ -711,6 +857,7 @@
           ${sliderRow('清晰度', p.clarity)}
           ${p.grain !== undefined ? `<div class="slider-row"><span class="slider-lbl">顆粒效果</span><span style="flex:1"></span><span class="slider-val">${p.grain}</span></div>` : ''}
         </div>
+
         <div class="box">
           <div class="box-title">2. 白平衡與偏移</div>
           <div class="wb-flex">
@@ -723,11 +870,27 @@
             </div>
           </div>
         </div>
+
         <div class="grid-2">
           <div class="sub-box"><div style="color:var(--muted);font-size:12px;">高光校正</div><div style="font-weight:700;margin-top:3px;">${r.hl}</div></div>
           <div class="sub-box"><div style="color:var(--muted);font-size:12px;">陰影校正</div><div style="font-weight:700;margin-top:3px;">${r.sh}</div></div>
         </div>
       `;
+
+      document.getElementById('btnPickPhoto').addEventListener('click', () => {
+        document.getElementById('photoPicker').click();
+      });
+
+      document.getElementById('btnPasteUrl').addEventListener('click', async () => {
+        const url = prompt('請貼上網路範例圖片的網址（留空可清除自訂網址）：', r.photoUrl || '');
+        if (url === null) return;
+        await deleteLocalPhoto(r.id);
+        r.photoUrl = url.trim();
+        saveState();
+        renderList();
+        openDetail(r.id);
+        showToast(r.photoUrl ? '已更新封面圖片網址' : '已清除封面圖');
+      });
 
       const slotWrap = document.getElementById('detailSlots');
       slotWrap.innerHTML = ['U1', 'U2', 'U3'].map(s => {
@@ -749,9 +912,41 @@
       document.getElementById('detailModal').classList.add('open');
     }
 
+    document.getElementById('photoPicker').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file || !currentDetailId) return;
+      try {
+        showToast('正在處理照片...');
+        const dataUrl = await compressImageFile(file);
+        await saveLocalPhoto(currentDetailId, dataUrl);
+        renderList();
+        openDetail(currentDetailId);
+        showToast('已更新實拍封面照！');
+      } catch {
+        showToast('照片讀取失敗，請重試');
+      }
+    });
+
+    document.getElementById('addPhotoFile').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        pendingAddPhotoData = await compressImageFile(file);
+        document.getElementById('addPhotoStatus').textContent = '✓ 已選取照片';
+      } catch {
+        pendingAddPhotoData = null;
+        document.getElementById('addPhotoStatus').textContent = '讀取失敗';
+      }
+    });
+
     document.getElementById('closeDetail').addEventListener('click', () => document.getElementById('detailModal').classList.remove('open'));
     document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') e.target.classList.remove('open'); });
-    document.getElementById('btnAdd').addEventListener('click', () => document.getElementById('addModal').classList.add('open'));
+    document.getElementById('btnAdd').addEventListener('click', () => {
+      pendingAddPhotoData = null;
+      document.getElementById('addPhotoStatus').textContent = '未選擇';
+      document.getElementById('addModal').classList.add('open');
+    });
     document.getElementById('closeAdd').addEventListener('click', () => document.getElementById('addModal').classList.remove('open'));
     document.getElementById('addModal').addEventListener('click', (e) => { if (e.target.id === 'addModal') e.target.classList.remove('open'); });
 
@@ -772,7 +967,8 @@
       navigator.clipboard?.writeText(txt).then(() => showToast('已複製配方文字')).catch(() => showToast('請手動複製'));
     });
 
-    document.getElementById('btnDelete').addEventListener('click', () => {
+    document.getElementById('btnDelete').addEventListener('click', async () => {
+      await deleteLocalPhoto(currentDetailId);
       recipes = recipes.filter(x => x.id !== currentDetailId);
       Object.keys(slots).forEach(k => { if (slots[k] === currentDetailId) slots[k] = recipes[0]?.id || ''; });
       saveState();
@@ -782,13 +978,17 @@
       showToast('已刪除自訂配方');
     });
 
-    document.getElementById('addForm').addEventListener('submit', (e) => {
+    document.getElementById('addForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
       const eff = fd.get('effect');
       const isBW = eff.includes('單色') || eff.includes('黑白');
+      const id = 'custom-' + Date.now();
+      if (pendingAddPhotoData) {
+        await saveLocalPhoto(id, pendingAddPhotoData);
+      }
       recipes.unshift({
-        id: 'custom-' + Date.now(),
+        id,
         name: fd.get('name').trim(),
         tag: '自訂配方',
         category: isBW ? 'bw' : (eff.includes('負片') ? 'negative' : 'positive'),
@@ -796,6 +996,8 @@
         hdfFit: fd.get('hdfFit'),
         hdfNote: fd.get('note').trim() || '自訂 GR IIIx HDF 配方',
         desc: fd.get('note').trim() || `${eff} 自訂參數`,
+        photoUrl: fd.get('photoUrl').trim(),
+        sourceUrl: fd.get('sourceUrl').trim(),
         params: {
           sat: isBW ? null : Number(fd.get('sat')),
           hue: isBW ? null : Number(fd.get('hue')),
@@ -816,6 +1018,7 @@
         metering: '多重 / 高光加權'
       });
       saveState();
+      pendingAddPhotoData = null;
       e.target.reset();
       document.getElementById('addModal').classList.remove('open');
       renderList();
@@ -864,9 +1067,12 @@
       showToast('已恢復預設配方');
     });
 
-    renderDialBar();
-    renderFilters();
-    renderList();
+    (async () => {
+      photoMap = await loadAllLocalPhotos();
+      renderDialBar();
+      renderFilters();
+      renderList();
+    })();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});

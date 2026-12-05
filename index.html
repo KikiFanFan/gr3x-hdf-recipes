@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>GR IIIx HDF 參數速查手冊</title>
+  <meta name="description" content="Ricoh GR IIIx HDF 直出參數配方速查工具，支援離線使用與 U1/U2/U3 轉盤管理" />
+  <meta name="theme-color" content="#111214" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GR3x 配方" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #111214;
+      --card: #1a1c20;
+      --card-hover: #22252b;
+      --border: #2a2d35;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e59a38;
+      --accent-fg: #111214;
+      --secondary: #262930;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html.light {
+      --bg: #f6f6f4;
+      --card: #ffffff;
+      --card-hover: #fafafa;
+      --border: #e5e5e0;
+      --text: #18181b;
+      --muted: #6b7280;
+      --accent: #c97614;
+      --accent-fg: #ffffff;
+      --secondary: #efefec;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(28px + var(--safe-bottom));
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .badges { display: flex; align-items: center; gap: 6px; }
+    .badge-primary {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700;
+      background: var(--accent); color: var(--accent-fg);
+    }
+    .badge-outline {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    h1 { margin: 4px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    button {
+      font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--accent-fg);
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-icon {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .btn-secondary {
+      background: var(--secondary); color: var(--text);
+      padding: 6px 10px; border-radius: 9px; font-size: 12px; font-weight: 500;
+    }
+    .btn-outline {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 9px; font-size: 12px;
+    }
+    .dial-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
+    }
+    .dial-card {
+      text-align: left; padding: 8px 10px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border); min-width: 0;
+    }
+    .dial-card:active { transform: scale(0.98); }
+    .dial-top { display: flex; justify-content: space-between; align-items: center; }
+    .dial-slot { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--accent); }
+    .dial-hdf { font-size: 10px; color: var(--muted); }
+    .dial-name {
+      font-size: 12px; font-weight: 600; margin-top: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .install-banner {
+      margin: 12px 16px 0; padding: 10px 12px; border-radius: 12px;
+      background: color-mix(in srgb, var(--accent) 12%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      font-size: 12px;
+    }
+    .install-banner strong { color: var(--accent); }
+    .controls { padding: 12px 16px 4px; display: flex; flex-direction: column; gap: 10px; }
+    .search-wrap { position: relative; }
+    .search-wrap span { position: absolute; left: 11px; top: 9px; font-size: 13px; color: var(--muted); }
+    .search-input {
+      width: 100%; padding: 9px 12px 9px 34px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    main { padding: 8px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+    }
+    .card:active { background: var(--card-hover); }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+    .card-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .card-desc { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-top: 8px; border-top: 1px solid var(--border);
+      font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted);
+    }
+    .pill-best {
+      padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap;
+      background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent);
+    }
+    .pill-tweak {
+      padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; white-space: nowrap;
+      background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn);
+    }
+    .pill-off {
+      padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 500; white-space: nowrap;
+      background: var(--secondary); color: var(--muted);
+    }
+    footer { padding: 20px 16px 8px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+    .footer-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .muted-xs { font-size: 11px; color: var(--muted); margin: 0; }
+
+    /* Modal Sheet */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 40;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    @media (min-width: 640px) { .modal-bg { align-items: center; } }
+    .sheet {
+      width: 100%; max-width: 480px; max-height: 90dvh;
+      background: var(--bg); border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0; display: flex; flex-direction: column; overflow: hidden;
+      padding-bottom: var(--safe-bottom);
+    }
+    @media (min-width: 640px) { .sheet { border: 1px solid var(--border); border-radius: 20px; } }
+    .sheet-head {
+      padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .sheet-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .sheet-foot {
+      padding: 12px 16px; background: var(--card); border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    }
+    .box-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .slider-row {
+      display: flex; align-items: center; gap: 10px; padding: 5px 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    }
+    .slider-row:last-child { border-bottom: none; }
+    .slider-lbl { width: 82px; font-size: 12px; color: var(--muted); flex-shrink: 0; }
+    .slider-track {
+      flex: 1; height: 7px; border-radius: 99px; background: var(--secondary); position: relative;
+    }
+    .slider-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border); }
+    .slider-dot {
+      position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%;
+      background: var(--accent); transform: translate(-50%, -50%);
+    }
+    .slider-val {
+      width: 28px; text-align: right; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700;
+    }
+    .wb-flex { display: flex; align-items: center; gap: 12px; }
+    .wb-info { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .wb-line { display: flex; justify-content: space-between; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sub-box { background: var(--secondary); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+    .slot-btn {
+      padding: 6px 10px; border-radius: 8px; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700;
+      background: var(--secondary); color: var(--muted);
+    }
+    .slot-btn.active { background: var(--accent); color: var(--accent-fg); }
+
+    /* Form */
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 8px 10px; border-radius: 9px; font-size: 13px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text); outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .toast {
+      position: fixed; bottom: calc(24px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+      z-index: 60; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--text); color: var(--bg); opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="row">
+        <div>
+          <div class="badges">
+            <span class="badge-primary">GR IIIx</span>
+            <span class="badge-outline">HDF Edition</span>
+          </div>
+          <h1>參數速查手冊</h1>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="btnTheme" class="btn-icon" title="切換日夜模式">☀️</button>
+          <button id="btnAdd" class="btn-primary">＋ 新增</button>
+        </div>
+      </div>
+      <div class="dial-grid" id="dialBar"></div>
+    </header>
+
+    <div id="installBanner" class="install-banner hidden">
+      <div>
+        <strong>安裝到手機桌面：</strong><br />
+        iPhone 點 Safari 底部「分享」→「加入主畫面」；Android 點右上角選單 →「安裝應用程式」，之後沒網路也能離線速查！
+      </div>
+      <button id="closeInstall" style="color:var(--muted);font-size:14px;padding:2px 4px;">✕</button>
+    </div>
+
+    <section class="controls">
+      <div class="search-wrap">
+        <span>🔍</span>
+        <input id="searchInput" class="search-input" type="text" placeholder="搜尋配方名稱、場景或標籤..." />
+      </div>
+      <div class="tabs" id="filterTabs"></div>
+    </section>
+
+    <main id="recipeList"></main>
+
+    <footer>
+      <div class="footer-btns">
+        <button id="btnExport" class="btn-outline">匯出備份 JSON</button>
+        <label class="btn-outline" style="cursor:pointer;">
+          匯入備份
+          <input id="inputImport" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="btnReset" class="btn-outline">重設預設</button>
+      </div>
+      <p class="muted-xs">離線可用 · 自訂配方與 U1–U3 指派自動儲存在手機本機</p>
+    </footer>
+  </div>
+
+  <!-- Detail Sheet -->
+  <div id="detailModal" class="modal-bg">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div style="min-width:0;">
+          <div id="detailTitle" style="font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+          <div id="detailSub" style="font-size:12px;color:var(--muted);margin-top:2px;"></div>
+        </div>
+        <button id="closeDetail" class="btn-icon">✕</button>
+      </div>
+      <div id="detailBody" class="sheet-body"></div>
+      <div class="sheet-foot">
+        <div id="detailSlots" style="display:flex;gap:6px;"></div>
+        <div style="display:flex;gap:6px;">
+          <button id="btnCopy" class="btn-secondary">複製文字</button>
+          <button id="btnDelete" class="btn-outline hidden" style="color:var(--danger);">刪除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Modal -->
+  <div id="addModal" class="modal-bg">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div style="font-size:16px;font-weight:700;">新增自訂配方</div>
+        <button id="closeAdd" class="btn-icon">✕</button>
+      </div>
+      <form id="addForm" class="sheet-body">
+        <div class="field">
+          <label>配方名稱 *</label>
+          <input required name="name" placeholder="例如：晴天日系負片" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>影像控制基底</label>
+            <select name="effect">
+              <option value="負片 (Negative Film)">負片 (Negative Film)</option>
+              <option value="正片 (Positive Film)">正片 (Positive Film)</option>
+              <option value="硬單色 (Hard Monotone)">硬單色 (Hard Monotone)</option>
+              <option value="高對比度黑白">高對比度黑白</option>
+              <option value="標準 (Standard)">標準 (Standard)</option>
+              <option value="復古 (Retro)">復古 (Retro)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>HDF 適配建議</label>
+            <select name="hdfFit">
+              <option value="best">🔥 HDF 絕配</option>
+              <option value="tweak">⚠️ 開 HDF 需微調</option>
+              <option value="off">建議關 HDF</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>飽和度</label><input type="number" name="sat" min="-4" max="4" value="2" /></div>
+          <div class="field"><label>色相</label><input type="number" name="hue" min="-4" max="4" value="0" /></div>
+          <div class="field"><label>高/低調</label><input type="number" name="key" min="-4" max="4" value="0" /></div>
+          <div class="field"><label>對比度</label><input type="number" name="con" min="-4" max="4" value="2" /></div>
+          <div class="field"><label>高光對比</label><input type="number" name="conH" min="-4" max="4" value="-2" /></div>
+          <div class="field"><label>陰影對比</label><input type="number" name="conS" min="-4" max="4" value="-2" /></div>
+          <div class="field"><label>銳利度</label><input type="number" name="sharp" min="-4" max="4" value="0" /></div>
+          <div class="field"><label>暗角</label><input type="number" name="shade" min="-4" max="4" value="0" /></div>
+          <div class="field"><label>清晰度</label><input type="number" name="clarity" min="-4" max="4" value="0" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>白平衡 (WB)</label><input name="wb" value="自動 (AWB)" /></div>
+          <div class="field"><label>建議 EV</label><input name="ev" value="-0.3 ~ +0.3" /></div>
+          <div class="field"><label>偏移 A(+) / B(-)</label><input type="number" name="wbAB" min="-14" max="14" value="6" /></div>
+          <div class="field"><label>偏移 G(+) / M(-)</label><input type="number" name="wbGM" min="-14" max="14" value="0" /></div>
+          <div class="field">
+            <label>高光校正</label>
+            <select name="hl"><option>開 (On)</option><option>自動 (Auto)</option><option>關 (Off)</option></select>
+          </div>
+          <div class="field">
+            <label>陰影校正</label>
+            <select name="sh"><option>中 (Medium)</option><option>低 (Low)</option><option>高 (High)</option><option>關 (Off)</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>適用場景與 HDF 筆記</label>
+          <textarea name="note" rows="2" placeholder="記錄適合的光線、測光模式或拍攝心得..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="justify-content:center;padding:11px;font-size:14px;">儲存配方</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEFAULT_RECIPES = [
+      {
+        id: 'reggie-neg',
+        name: "Reggie's Color Negative",
+        tag: '最百搭萬用',
+        category: 'negative',
+        effect: '負片 (Negative Film)',
+        hdfFit: 'best',
+        hdfNote: '開 HDF 拍咖啡廳、黃昏、人像極自然；開 HDF 時 EV 建議壓在 -0.3 ~ 0。',
+        desc: '柔和耐看、高光過渡自然，自動白平衡微暖，晴天陰天室內都好用。',
+        params: { sat: 2, hue: 0, key: 0, con: 3, conH: -4, conS: -1, sharp: 1, shade: 0, clarity: 0 },
+        wb: '自動 (AWB)', wbAB: 6, wbGM: 0,
+        hl: '自動 (Auto)', sh: '中 (Medium)', ev: '-0.3 ~ +0.3', metering: '多重 / 高光加權'
+      },
+      {
+        id: 'bennet-800',
+        name: 'Bennet 800',
+        tag: '暖調街拍神配',
+        category: 'negative',
+        effect: '負片 (Negative Film)',
+        hdfFit: 'best',
+        hdfNote: '暖金底片感與 HDF 光暈非常搭！夜間街燈與晴天逆光開 HDF 建議搭配高光加權測光。',
+        desc: '社群超高人氣的暖調彩色負片，色彩飽滿有底片厚重感，適合日常街拍與陽光場景。',
+        params: { sat: 3, hue: -1, key: 0, con: 2, conH: -2, conS: -4, sharp: 0, shade: 0, clarity: -1 },
+        wb: '自動 (AWB)', wbAB: 14, wbGM: 2,
+        hl: '開 (On)', sh: '關 (Off)', ev: '-0.3 ~ +0.3', metering: '多重 / 高光加權'
+      },
+      {
+        id: 'royal-supra',
+        name: 'Royal Supra',
+        tag: '晴天柯達暖陽',
+        category: 'positive',
+        effect: '正片 (Positive Film)',
+        hdfFit: 'best',
+        hdfNote: '本身高對比 (+4) 與高清晰 (+4)，開 HDF 剛好中和數碼銳利感，夕陽與陽光街拍超毒！',
+        desc: '模擬柯達 Royal Supra / Royal Gold 暖金色調，晴天戶外與黃昏表現極具電影感。',
+        params: { sat: 2, hue: -4, key: 1, con: 4, conH: -4, conS: -3, sharp: 1, shade: 0, clarity: 4 },
+        wb: '陰影 (Shade)', wbAB: -6, wbGM: 4,
+        hl: '開 (On)', sh: '高 (High)', ev: '0 ~ +0.3 (開HDF減0.3)', metering: '高光加權'
+      },
+      {
+        id: 'kodak-chrome',
+        name: 'Kodak Chrome',
+        tag: '濃郁正片街拍',
+        category: 'positive',
+        effect: '正片 (Positive Film)',
+        hdfFit: 'tweak',
+        hdfNote: '原配方建議 +0.3~+1 EV，但開啟 HDF 時建議改回 0 ~ -0.3 EV，避免亮部泛白。',
+        desc: '經典柯達正片發色，色彩濃郁紮實，適合色彩鮮明的城市街頭。',
+        params: { sat: 3, hue: -1, key: -2, con: -2, conH: 2, conS: -4, sharp: 1, shade: 0, clarity: 2 },
+        wb: '日光 (Daylight)', wbAB: 10, wbGM: 4,
+        hl: '開 (On)', sh: '低 (Low)', ev: '+0.3 ~ +1.0 (開HDF降為0)', metering: '多重測光'
+      },
+      {
+        id: 'natural-neg',
+        name: 'Natural Negative',
+        tag: '清淡日系軟片',
+        category: 'positive',
+        effect: '正片 (Positive Film)',
+        hdfFit: 'off',
+        hdfNote: '原本就是低飽和低對比，開 HDF 容易偏灰霧；建議關 HDF 拍攝，或開 HDF 時把對比拉到 0~+1。',
+        desc: '溫柔克制的低彩度沖印底片感，適合日常靜物、生活紀錄與清淡人像。',
+        params: { sat: -2, hue: 2, key: -1, con: -2, conH: 3, conS: -4, sharp: 1, shade: -1, clarity: 2 },
+        wb: '日光 (Daylight)', wbAB: 8, wbGM: 2,
+        hl: '開 (On)', sh: '低 (Low)', ev: '+0.3 ~ +0.7', metering: '多重測光'
+      },
+      {
+        id: 'bw-film',
+        name: 'B&W Film',
+        tag: '硬派粗顆粒黑白',
+        category: 'bw',
+        effect: '硬單色 (Hard Monotone)',
+        hdfFit: 'best',
+        hdfNote: '高反差黑白 + HDF 光暈 + 顆粒 2，夜間路燈與剪影街拍張力爆表！',
+        desc: 'GR 靈魂之一的硬派高反差黑白，帶底片顆粒感，適合光影線條與街頭人文。',
+        params: { sat: null, hue: null, key: 1, con: 4, conH: 2, conS: 3, sharp: 0, shade: 0, clarity: -2, grain: 2 },
+        wb: '陰天 (Cloudy)', wbAB: 10, wbGM: 10,
+        hl: '開 (On)', sh: '低 (Low)', ev: '-0.3 ~ +0.3', metering: '高光加權'
+      }
+    ];
+
+    const DEFAULT_SLOTS = { U1: 'reggie-neg', U2: 'bennet-800', U3: 'bw-film' };
+    const K_RECIPES = 'gr3x_hdf_pwa_recipes_v1';
+    const K_SLOTS = 'gr3x_hdf_pwa_slots_v1';
+    const K_THEME = 'gr3x_hdf_pwa_theme_v1';
+
+    let recipes = JSON.parse(localStorage.getItem(K_RECIPES) || 'null') || JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+    let slots = JSON.parse(localStorage.getItem(K_SLOTS) || 'null') || JSON.parse(JSON.stringify(DEFAULT_SLOTS));
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let currentDetailId = null;
+
+    // Theme
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle('light', mode === 'light');
+      document.getElementById('btnTheme').textContent = mode === 'light' ? '🌙' : '☀️';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', mode === 'light' ? '#f6f6f4' : '#111214');
+      localStorage.setItem(K_THEME, mode);
+    }
+    const savedTheme = localStorage.getItem(K_THEME) || 'dark';
+    applyTheme(savedTheme);
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
+    });
+
+    // Standalone install banner
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (!isStandalone && !localStorage.getItem('gr3x_hide_install')) {
+      document.getElementById('installBanner').classList.remove('hidden');
+    }
+    document.getElementById('closeInstall').addEventListener('click', () => {
+      document.getElementById('installBanner').classList.add('hidden');
+      localStorage.setItem('gr3x_hide_install', '1');
+    });
+
+    function saveState() {
+      localStorage.setItem(K_RECIPES, JSON.stringify(recipes));
+      localStorage.setItem(K_SLOTS, JSON.stringify(slots));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    const fmtSign = (v) => (v === null || v === undefined) ? '—' : (v > 0 ? `+${v}` : `${v}`);
+    const fmtWB = (ab, gm) => {
+      const a = ab === 0 ? 'A/B:0' : (ab > 0 ? `A:${ab}` : `B:${Math.abs(ab)}`);
+      const g = gm === 0 ? 'G/M:0' : (gm > 0 ? `G:${gm}` : `M:${Math.abs(gm)}`);
+      return `${a} ${g}`;
+    };
+    const hdfBadge = (fit) => fit === 'best'
+      ? '<span class="pill-best">🔥 HDF 絕配</span>'
+      : fit === 'tweak'
+        ? '<span class="pill-tweak">⚠️ HDF 微調</span>'
+        : '<span class="pill-off">建議關 HDF</span>';
+    const getSlot = (id) => Object.keys(slots).find(k => slots[k] === id) || null;
+
+    function renderDialBar() {
+      const bar = document.getElementById('dialBar');
+      bar.innerHTML = ['U1', 'U2', 'U3'].map(s => {
+        const r = recipes.find(x => x.id === slots[s]);
+        return `
+          <button class="dial-card" data-slot-id="${r ? r.id : ''}">
+            <div class="dial-top">
+              <span class="dial-slot">${s}</span>
+              <span class="dial-hdf">${r && r.hdfFit === 'best' ? 'HDF開' : '自訂'}</span>
+            </div>
+            <div class="dial-name">${r ? r.name : '未指定'}</div>
+          </button>
+        `;
+      }).join('');
+      bar.querySelectorAll('[data-slot-id]').forEach(b => b.addEventListener('click', () => {
+        const id = b.getAttribute('data-slot-id');
+        if (id) openDetail(id);
+      }));
+    }
+
+    function renderFilters() {
+      const tabs = [
+        { id: 'all', label: '全部' },
+        { id: 'hdf', label: '🔥 HDF 絕配' },
+        { id: 'negative', label: '負片' },
+        { id: 'positive', label: '正片' },
+        { id: 'bw', label: '黑白' }
+      ];
+      const wrap = document.getElementById('filterTabs');
+      wrap.innerHTML = tabs.map(t => `<button class="tab ${activeFilter === t.id ? 'active' : ''}" data-f="${t.id}">${t.label}</button>`).join('');
+      wrap.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+        activeFilter = b.getAttribute('data-f');
+        renderFilters();
+        renderList();
+      }));
+    }
+
+    function renderList() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = recipes.filter(r => {
+        if (activeFilter === 'hdf' && r.hdfFit !== 'best') return false;
+        if (['negative', 'positive', 'bw'].includes(activeFilter) && r.category !== activeFilter) return false;
+        if (q && !`${r.name} ${r.tag} ${r.effect} ${r.desc} ${r.hdfNote}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const el = document.getElementById('recipeList');
+      if (!list.length) {
+        el.innerHTML = '<div class="box" style="text-align:center;color:var(--muted);padding:28px;">找不到符合的配方</div>';
+        return;
+      }
+      el.innerHTML = list.map(r => {
+        const s = getSlot(r.id);
+        return `
+          <article class="card" data-open="${r.id}">
+            <div class="row" style="align-items:flex-start;">
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <h3 class="card-title">${r.name}</h3>
+                  ${s ? `<span class="badge-primary">${s}</span>` : ''}
+                </div>
+                <p class="card-sub">${r.effect} · ${r.tag}</p>
+              </div>
+              ${hdfBadge(r.hdfFit)}
+            </div>
+            <p class="card-desc">${r.desc}</p>
+            <div class="card-foot">
+              <span>WB: ${r.wb} (${fmtWB(r.wbAB, r.wbGM)})</span>
+              <span>EV ${r.ev.split(' ')[0]}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+      el.querySelectorAll('[data-open]').forEach(c => c.addEventListener('click', () => openDetail(c.getAttribute('data-open'))));
+    }
+
+    function sliderRow(label, val) {
+      if (val === null || val === undefined) return '';
+      const pct = ((val + 4) / 8) * 100;
+      return `
+        <div class="slider-row">
+          <span class="slider-lbl">${label}</span>
+          <div class="slider-track">
+            <div class="slider-mid"></div>
+            <div class="slider-dot" style="left:${pct}%"></div>
+          </div>
+          <span class="slider-val">${fmtSign(val)}</span>
+        </div>
+      `;
+    }
+
+    function wbSVG(ab, gm) {
+      const cx = 60 + (ab / 14) * 42;
+      const cy = 60 - (gm / 14) * 42;
+      return `
+        <svg viewBox="0 0 120 120" style="width:92px;height:92px;flex-shrink:0;border-radius:12px;background:var(--secondary);border:1px solid var(--border);">
+          <line x1="60" y1="14" x2="60" y2="106" stroke="var(--border)" stroke-width="1" />
+          <line x1="14" y1="60" x2="106" y2="60" stroke="var(--border)" stroke-width="1" />
+          <text x="60" y="12" text-anchor="middle" font-size="11" fill="var(--muted)">G</text>
+          <text x="60" y="117" text-anchor="middle" font-size="11" fill="var(--muted)">M</text>
+          <text x="8" y="64" text-anchor="middle" font-size="11" fill="var(--muted)">B</text>
+          <text x="112" y="64" text-anchor="middle" font-size="11" fill="var(--muted)">A</text>
+          <circle cx="${cx}" cy="${cy}" r="5.5" fill="var(--accent)" />
+        </svg>
+      `;
+    }
+
+    function openDetail(id) {
+      const r = recipes.find(x => x.id === id);
+      if (!r) return;
+      currentDetailId = id;
+      document.getElementById('detailTitle').textContent = r.name;
+      document.getElementById('detailSub').textContent = `${r.effect} · ${r.tag}`;
+      const p = r.params;
+      document.getElementById('detailBody').innerHTML = `
+        <div class="box">
+          <div class="row" style="margin-bottom:6px;">
+            <span style="font-size:12px;font-weight:700;">HDF 實拍建議</span>
+            ${hdfBadge(r.hdfFit)}
+          </div>
+          <p class="card-desc">${r.hdfNote || r.desc}</p>
+        </div>
+        <div class="box">
+          <div class="box-title">1. 影像控制微調（依 GR IIIx 選單順序）</div>
+          ${sliderRow('飽和度', p.sat)}
+          ${sliderRow('色相', p.hue)}
+          ${sliderRow('高/低調調整', p.key)}
+          ${sliderRow('對比度', p.con)}
+          ${sliderRow('對比度(高光)', p.conH)}
+          ${sliderRow('對比度(陰影)', p.conS)}
+          ${sliderRow('銳利度', p.sharp)}
+          ${sliderRow('陰影/暗角', p.shade)}
+          ${sliderRow('清晰度', p.clarity)}
+          ${p.grain !== undefined ? `<div class="slider-row"><span class="slider-lbl">顆粒效果</span><span style="flex:1"></span><span class="slider-val">${p.grain}</span></div>` : ''}
+        </div>
+        <div class="box">
+          <div class="box-title">2. 白平衡與偏移</div>
+          <div class="wb-flex">
+            ${wbSVG(r.wbAB, r.wbGM)}
+            <div class="wb-info">
+              <div class="wb-line"><span style="color:var(--muted)">白平衡</span><strong>${r.wb}</strong></div>
+              <div class="wb-line"><span style="color:var(--muted)">偏移座標</span><strong style="color:var(--accent);font-family:ui-monospace,monospace;">${fmtWB(r.wbAB, r.wbGM)}</strong></div>
+              <div class="wb-line"><span style="color:var(--muted)">建議 EV</span><span style="font-family:ui-monospace,monospace;">${r.ev}</span></div>
+              <div class="wb-line"><span style="color:var(--muted)">測光模式</span><span>${r.metering || '多重測光'}</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="sub-box"><div style="color:var(--muted);font-size:11px;">高光校正</div><div style="font-weight:700;margin-top:2px;">${r.hl}</div></div>
+          <div class="sub-box"><div style="color:var(--muted);font-size:11px;">陰影校正</div><div style="font-weight:700;margin-top:2px;">${r.sh}</div></div>
+        </div>
+      `;
+
+      const slotWrap = document.getElementById('detailSlots');
+      slotWrap.innerHTML = ['U1', 'U2', 'U3'].map(s => {
+        const active = slots[s] === id;
+        return `<button class="slot-btn ${active ? 'active' : ''}" data-assign="${s}">${active ? `✓ ${s}` : `設 ${s}`}</button>`;
+      }).join('');
+      slotWrap.querySelectorAll('[data-assign]').forEach(b => b.addEventListener('click', () => {
+        const s = b.getAttribute('data-assign');
+        slots[s] = id;
+        saveState();
+        renderDialBar();
+        renderList();
+        openDetail(id);
+        showToast(`已指派至轉盤 ${s}`);
+      }));
+
+      const isCustom = !DEFAULT_RECIPES.some(d => d.id === id);
+      document.getElementById('btnDelete').classList.toggle('hidden', !isCustom);
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    document.getElementById('closeDetail').addEventListener('click', () => document.getElementById('detailModal').classList.remove('open'));
+    document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') e.target.classList.remove('open'); });
+    document.getElementById('btnAdd').addEventListener('click', () => document.getElementById('addModal').classList.add('open'));
+    document.getElementById('closeAdd').addEventListener('click', () => document.getElementById('addModal').classList.remove('open'));
+    document.getElementById('addModal').addEventListener('click', (e) => { if (e.target.id === 'addModal') e.target.classList.remove('open'); });
+
+    document.getElementById('btnCopy').addEventListener('click', () => {
+      const r = recipes.find(x => x.id === currentDetailId);
+      if (!r) return;
+      const p = r.params;
+      const txt = [
+        `【${r.name}】GR IIIx HDF`,
+        `影像控制: ${r.effect}`,
+        p.sat !== null ? `飽和:${fmtSign(p.sat)} 色相:${fmtSign(p.hue)} 高/低調:${fmtSign(p.key)}` : `高/低調:${fmtSign(p.key)} 顆粒:${p.grain ?? 0}`,
+        `對比:${fmtSign(p.con)} 高光:${fmtSign(p.conH)} 陰影:${fmtSign(p.conS)}`,
+        `銳利:${fmtSign(p.sharp)} 暗角:${fmtSign(p.shade)} 清晰:${fmtSign(p.clarity)}`,
+        `白平衡: ${r.wb} (${fmtWB(r.wbAB, r.wbGM)})`,
+        `高光校正: ${r.hl} / 陰影校正: ${r.sh}`,
+        `建議 EV: ${r.ev}`
+      ].join('\n');
+      navigator.clipboard?.writeText(txt).then(() => showToast('已複製配方文字')).catch(() => showToast('請手動複製'));
+    });
+
+    document.getElementById('btnDelete').addEventListener('click', () => {
+      recipes = recipes.filter(x => x.id !== currentDetailId);
+      Object.keys(slots).forEach(k => { if (slots[k] === currentDetailId) slots[k] = recipes[0]?.id || ''; });
+      saveState();
+      document.getElementById('detailModal').classList.remove('open');
+      renderDialBar();
+      renderList();
+      showToast('已刪除自訂配方');
+    });
+
+    document.getElementById('addForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const eff = fd.get('effect');
+      const isBW = eff.includes('單色') || eff.includes('黑白');
+      recipes.unshift({
+        id: 'custom-' + Date.now(),
+        name: fd.get('name').trim(),
+        tag: '自訂配方',
+        category: isBW ? 'bw' : (eff.includes('負片') ? 'negative' : 'positive'),
+        effect: eff,
+        hdfFit: fd.get('hdfFit'),
+        hdfNote: fd.get('note').trim() || '自訂 GR IIIx HDF 配方',
+        desc: fd.get('note').trim() || `${eff} 自訂參數`,
+        params: {
+          sat: isBW ? null : Number(fd.get('sat')),
+          hue: isBW ? null : Number(fd.get('hue')),
+          key: Number(fd.get('key')),
+          con: Number(fd.get('con')),
+          conH: Number(fd.get('conH')),
+          conS: Number(fd.get('conS')),
+          sharp: Number(fd.get('sharp')),
+          shade: Number(fd.get('shade')),
+          clarity: Number(fd.get('clarity'))
+        },
+        wb: fd.get('wb').trim() || '自動 (AWB)',
+        wbAB: Number(fd.get('wbAB')) || 0,
+        wbGM: Number(fd.get('wbGM')) || 0,
+        hl: fd.get('hl'),
+        sh: fd.get('sh'),
+        ev: fd.get('ev').trim() || '0',
+        metering: '多重 / 高光加權'
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById('addModal').classList.remove('open');
+      renderList();
+      showToast('已新增配方！');
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderList();
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ recipes, slots }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gr3x-hdf-recipes.json';
+      a.click();
+      showToast('已匯出 JSON 備份');
+    });
+
+    document.getElementById('inputImport').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.recipes)) recipes = data.recipes;
+          if (data.slots) slots = data.slots;
+          saveState();
+          renderDialBar();
+          renderList();
+          showToast('已成功匯入備份');
+        } catch { showToast('備份檔格式錯誤'); }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (!confirm('確定要恢復成預設 6 組配方嗎？')) return;
+      recipes = JSON.parse(JSON.stringify(DEFAULT_RECIPES));
+      slots = JSON.parse(JSON.stringify(DEFAULT_SLOTS));
+      saveState();
+      renderDialBar();
+      renderList();
+      showToast('已恢復預設配方');
+    });
+
+    renderDialBar();
+    renderFilters();
+    renderList();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

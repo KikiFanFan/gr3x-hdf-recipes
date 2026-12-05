@@ -1,0 +1,25 @@
+{
+  "name": "GR IIIx HDF 參數速查手冊",
+  "short_name": "GR3x 配方",
+  "description": "Ricoh GR IIIx HDF 直出參數配方速查工具，支援離線使用、U1/U2/U3 轉盤管理與自訂配方。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

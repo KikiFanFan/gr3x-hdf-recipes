@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gr3x-hdf-recipes-v1';
+const CACHE_NAME = 'gr3x-hdf-recipes-v2';
 const ASSETS = [
   './',
   './index.html',

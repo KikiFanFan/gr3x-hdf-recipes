@@ -1,7 +1,8 @@
-const CACHE_NAME = 'gr3x-hdf-recipes-v3';
+const CACHE_NAME = 'gr3x-hdf-recipes-v4';
 const ASSETS = [
   './',
   './index.html',
+  './recipes.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -26,6 +27,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  // Only cache same-origin app shell; let external sample photos load normally
+  if (url.origin !== self.location.origin) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)

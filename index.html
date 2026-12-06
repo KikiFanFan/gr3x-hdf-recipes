@@ -14,32 +14,32 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <style>
     :root {
-      --bg: #111214;
-      --card: #1a1c20;
-      --card-hover: #22252b;
-      --border: #2a2d35;
-      --text: #f3f4f6;
-      --muted: #a1a8b5;
-      --accent: #e59a38;
-      --accent-fg: #111214;
-      --secondary: #262930;
-      --warn: #f59e0b;
-      --danger: #ef4444;
+      --bg: #121514;
+      --card: #1a1f1d;
+      --card-hover: #222926;
+      --border: #2c3632;
+      --text: #f2f5f3;
+      --muted: #9aa8a2;
+      --accent: #8ba79b;
+      --accent-fg: #101513;
+      --secondary: #242c29;
+      --warn: #a7bfb5;
+      --danger: #e06c6c;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     html.light {
-      --bg: #f6f6f4;
+      --bg: #f4f6f5;
       --card: #ffffff;
-      --card-hover: #fafafa;
-      --border: #e2e2dc;
-      --text: #18181b;
-      --muted: #525866;
-      --accent: #c97614;
+      --card-hover: #f8faf9;
+      --border: #dce4e0;
+      --text: #1c2421;
+      --muted: #5b6b64;
+      --accent: #6c8a7e;
       --accent-fg: #ffffff;
-      --secondary: #efefec;
-      --warn: #d97706;
-      --danger: #dc2626;
+      --secondary: #e8eeeb;
+      --warn: #6c8a7e;
+      --danger: #c94a4a;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -618,7 +618,7 @@
     function applyTheme(mode) {
       document.documentElement.classList.toggle('light', mode === 'light');
       document.getElementById('btnTheme').textContent = mode === 'light' ? '🌙 深色' : '☀️ 淺色';
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', mode === 'light' ? '#f6f6f4' : '#111214');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', mode === 'light' ? '#f4f6f5' : '#121514');
       localStorage.setItem(K_THEME, mode);
     }
     applyTheme(localStorage.getItem(K_THEME) || 'dark');

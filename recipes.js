@@ -6,14 +6,14 @@ window.DEFAULT_RECIPES = [
     "category": "negative",
     "effect": "負片 (Negative Film)",
     "hdfFit": "best",
-    "hdfNote": "基底對比度高 (+3)，開 HDF 剛好柔化數碼銳利感；逆光或夜景開 HDF 時 EV 建議略減 0.3。",
+    "hdfNote": "原作者 Reggie 也特別推薦搭配黑柔濾鏡使用，與 GR IIIx HDF 根本天作之合！晴天、室內、泳池反光、夜景霓虹都超夢幻。",
     "desc": "A color negative film look created by Reggie Ballesteros.",
     "photos": [
-      "https://ricohrecipes.com/wp-content/uploads/2023/11/53347943005_14d28d6a3e_c.jpg?w=800",
-      "https://ricohrecipes.com/wp-content/uploads/2023/11/53347815214_432ff42a5c_c.jpg?w=800",
-      "https://ricohrecipes.com/wp-content/uploads/2023/11/53347851449_1a737488b9_c.jpg?w=800",
-      "https://ricohrecipes.com/wp-content/uploads/2023/11/53347494916_64a5080b0e_c.jpg?w=800",
-      "https://ricohrecipes.com/wp-content/uploads/2023/11/53347724048_29991fc580_c.jpg?w=800"
+      "./photos/reggie-1.jpg",
+      "./photos/reggie-2.jpg",
+      "./photos/reggie-3.jpg",
+      "./photos/reggie-4.jpg",
+      "./photos/reggie-5.jpg"
     ],
     "sourceUrl": "https://ricohrecipes.com/the-analog-collection/",
     "sourceName": "Ricoh Recipes",

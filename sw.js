@@ -1,8 +1,8 @@
-const CACHE_NAME = 'gr3x-hdf-recipes-v11';
+const CACHE_NAME = 'gr3x-hdf-recipes-v12';
 const ASSETS = [
   './',
   './index.html',
-  './recipes.js',
+  './recipes.js?v=12',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -28,20 +28,17 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  // Only cache same-origin app shell; let external sample photos load normally
   if (url.origin !== self.location.origin) return;
+  // Network-first: always get latest version when online, fallback to cache offline
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

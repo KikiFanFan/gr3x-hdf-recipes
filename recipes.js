@@ -228,6 +228,178 @@ window.DEFAULT_RECIPES = [
     "metering": "多重測光"
   },
   {
+    "id": "my-u3-reggie-neg",
+    "name": "U3 Reggie's · 負片版 (預設)",
+    "tag": "⭐ 我的 U3 預設 · Reggie's Color Negative",
+    "category": "mine",
+    "effect": "負片 (Negative Film)",
+    "hdfFit": "best",
+    "hdfNote": "原作者 Reggie 特別推薦搭配黑柔濾鏡使用，與 GR IIIx HDF 絕配！晴天、室內、泳池反光、夜景霓虹都超夢幻。",
+    "desc": "Reggie's Color Negative 經典萬用負片，高光過渡柔和自然、微暖耐看。",
+    "photos": [
+      "./photos/reggie-1.jpg",
+      "./photos/reggie-2.jpg",
+      "./photos/reggie-3.jpg",
+      "./photos/reggie-4.jpg",
+      "./photos/reggie-5.jpg"
+    ],
+    "sourceUrl": "https://ricohrecipes.com/the-analog-collection/",
+    "sourceName": "我的 U3 Reggie's",
+    "params": {
+      "sat": 2,
+      "hue": 0,
+      "key": 0,
+      "con": 3,
+      "conH": -4,
+      "conS": -1,
+      "sharp": 1,
+      "shade": 0,
+      "clarity": 0
+    },
+    "wb": "自動 (AWB)",
+    "wbAB": 6,
+    "wbGM": 0,
+    "wbPresets": [
+      "預設 AWB (Reggie)：A:6 G:0",
+      "日光 (Kodak Chrome)：A:10 G:4",
+      "AWB (Elite Chrome)：A:12 G:3",
+      "陰影 (Kodak Slide)：B:7 G:2"
+    ],
+    "hl": "自動 (Auto)",
+    "sh": "中 (Medium)",
+    "ev": "-1/3 to +1/3",
+    "metering": "多重 / 高光加權"
+  },
+  {
+    "id": "my-u3-kodak-chrome",
+    "name": "U3 Reggie's · 正片版 (Kodak Chrome)",
+    "tag": "⭐ 我的 U3 專屬 · 經典柯達正片",
+    "category": "mine",
+    "effect": "正片 (Positive Film)",
+    "hdfFit": "tweak",
+    "hdfNote": "經典柯達正片街拍感，原配方建議 EV +1/3 ~ +1；開啟 HDF 時建議將 EV 降回 0 ~ -0.3 避免亮部泛白。",
+    "desc": "Kodak Chrome 經典正片發色，色彩濃郁紮實，適合晴天城市街拍。",
+    "photos": [
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51393087258_940a05b119_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51393842230_01e54ed95a_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51392084407_099027b4c5_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51393862850_c2056457d4_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51393136668_88ed441dfc_c.jpg?w=800"
+    ],
+    "sourceUrl": "https://ricohrecipes.com/the-street-collection/",
+    "sourceName": "我的 U3 Reggie's / Kodak Chrome",
+    "params": {
+      "sat": 3,
+      "hue": -1,
+      "key": -2,
+      "con": -2,
+      "conH": 2,
+      "conS": -4,
+      "sharp": 1,
+      "shade": 0,
+      "clarity": 2
+    },
+    "wb": "日光 (Daylight)",
+    "wbAB": 10,
+    "wbGM": 4,
+    "wbPresets": [
+      "預設 AWB (Reggie)：A:6 G:0",
+      "日光 (Kodak Chrome)：A:10 G:4",
+      "AWB (Elite Chrome)：A:12 G:3",
+      "陰影 (Kodak Slide)：B:7 G:2"
+    ],
+    "hl": "開 (On)",
+    "sh": "低 (Low)",
+    "ev": "+1/3 to +1",
+    "metering": "多重測光"
+  },
+  {
+    "id": "my-u3-elite-chrome",
+    "name": "U3 Reggie's · 標準版 (Elite Chrome)",
+    "tag": "⭐ 我的 U3 專屬 · 飽滿標準片",
+    "category": "mine",
+    "effect": "標準 (Standard)",
+    "hdfFit": "best",
+    "hdfNote": "標準基底搭飽和 +4、高光/陰影 -4、清晰 +2，色彩濃郁但高動態範圍不過曝不死黑，開關 HDF 都好看。",
+    "desc": "Elite Chrome 標準基底配方，高飽和與極致高光/陰影保護，風景與日常皆宜。",
+    "photos": [
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51403242734_0e62fed029_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51403248189_5157521550_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51403468635_b6d60aff70_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51403463045_85490b57e0_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51403242454_aa67e9e862_c.jpg?w=800"
+    ],
+    "sourceUrl": "https://ricohrecipes.com/the-nature-collection/",
+    "sourceName": "我的 U3 Reggie's / Elite Chrome",
+    "params": {
+      "sat": 4,
+      "hue": -1,
+      "key": 1,
+      "con": 2,
+      "conH": -4,
+      "conS": -4,
+      "sharp": 1,
+      "shade": 0,
+      "clarity": 2
+    },
+    "wb": "自動 (AWB)",
+    "wbAB": 12,
+    "wbGM": 3,
+    "wbPresets": [
+      "預設 AWB (Reggie)：A:6 G:0",
+      "日光 (Kodak Chrome)：A:10 G:4",
+      "AWB (Elite Chrome)：A:12 G:3",
+      "陰影 (Kodak Slide)：B:7 G:2"
+    ],
+    "hl": "開 (On)",
+    "sh": "低 (Low)",
+    "ev": "0 to +2/3",
+    "metering": "多重 / 高光加權"
+  },
+  {
+    "id": "my-u3-kodak-slide",
+    "name": "U3 Reggie's · 鮮豔版 (Kodak Slide)",
+    "tag": "⭐ 我的 U3 專屬 · 鮮豔反轉片",
+    "category": "mine",
+    "effect": "鮮豔 (Vivid)",
+    "hdfFit": "best",
+    "hdfNote": "鮮豔基底＋對比 +4＋高光/陰影 -4，開 HDF 拍晴天、夕陽與藍天色彩極具張力！",
+    "desc": "Kodak Slide 鮮豔反轉片風格，搭配陰影白平衡 (B:7 G:2) 呈現強烈暖陽與清透暗部。",
+    "photos": [
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51400878719_e10927116f_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51400771009_266551270c_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51400760814_204cda6ed4_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51399258372_a10ee4d0ee_c.jpg?w=800",
+      "https://ricohrecipes.com/wp-content/uploads/2021/08/51400963890_da0317fb88_c.jpg?w=800"
+    ],
+    "sourceUrl": "https://ricohrecipes.com/the-nature-collection/",
+    "sourceName": "我的 U3 Reggie's / Kodak Slide",
+    "params": {
+      "sat": 4,
+      "hue": -2,
+      "key": 1,
+      "con": 4,
+      "conH": -4,
+      "conS": -4,
+      "sharp": 1,
+      "shade": 0,
+      "clarity": 2
+    },
+    "wb": "陰影 (Shade)",
+    "wbAB": -7,
+    "wbGM": 2,
+    "wbPresets": [
+      "預設 AWB (Reggie)：A:6 G:0",
+      "日光 (Kodak Chrome)：A:10 G:4",
+      "AWB (Elite Chrome)：A:12 G:3",
+      "陰影 (Kodak Slide)：B:7 G:2"
+    ],
+    "hl": "開 (On)",
+    "sh": "低 (Low)",
+    "ev": "0 to +2/3",
+    "metering": "高光加權"
+  },
+  {
     "id": "reggie-neg",
     "name": "Reggie's Color Negative",
     "tag": "Analog 膠片系列",

@@ -8,9 +8,13 @@ window.DEFAULT_RECIPES = [
     "hdfFit": "best",
     "hdfNote": "原配方搭複合自動白平衡 A:8 G:5；也可切預設 B:3 G:0 去黃。高對比 (+3) 與銳利 (+3) 非常適合偶爾開 HDF 拍立體光暈！",
     "desc": "濃郁紮實的經典徠卡正片感，帶微暗角 (-2) 與高銳度 (+3)。",
-    "photos": [],
-    "sourceUrl": "",
-    "sourceName": "我的 U1 Leica",
+    "photos": [
+      "https://camset-app.com/assets/images/Picture/GR3/2005_1.jpg",
+      "https://camset-app.com/assets/images/Picture/GR3/2005_2.jpg",
+      "https://camset-app.com/assets/images/Picture/GR3/2005_3.jpg"
+    ],
+    "sourceUrl": "https://camset-app.com/ricoh-film-recipes-GR3/posts/leica/",
+    "sourceName": "我的 U1 Leica / Camset",
     "params": {
       "sat": 3,
       "hue": 3,
@@ -125,9 +129,12 @@ window.DEFAULT_RECIPES = [
     "hdfFit": "best",
     "hdfNote": "U2 富士共用 4 組白平衡：預設 (A:1 G:5) ｜ 1 (B:10 G:9) ｜ 2 (A:14 G:2) ｜ 3 (A:4 M:6)。高光校正「開」、陰影校正「高」保住日系清透空氣感。",
     "desc": "清透立體的富士藍正片主力，對比 +2、清晰 +2，搭複合自動白平衡 A:1 G:5。",
-    "photos": [],
-    "sourceUrl": "",
-    "sourceName": "我的 U2 Fuji",
+    "photos": [
+      "https://camset-app.com/assets/images/Picture/GR3/2003_1.jpg",
+      "https://camset-app.com/assets/images/Picture/GR3/2003_2.jpg"
+    ],
+    "sourceUrl": "https://camset-app.com/ricoh-film-recipes-GR3/posts/fuji_blue/",
+    "sourceName": "我的 U2 Fuji / Camset",
     "params": {
       "sat": 1,
       "hue": 1,

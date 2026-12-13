@@ -505,7 +505,7 @@
   <script src="./recipes.js"></script>
   <script>
     const DEFAULT_RECIPES = window.DEFAULT_RECIPES || [];
-    const DEFAULT_SLOTS = { U1: 'reggie-neg', U2: 'bennet-800', U3: 'b-w-film' };
+    const DEFAULT_SLOTS = { U1: 'my-u1-leica-std', U2: 'bennet-800', U3: 'b-w-film' };
     const K_CUSTOM = 'gr3x_hdf_pwa_custom_v4';
     const K_OLD = 'gr3x_hdf_pwa_recipes_v1';
     const K_SLOTS = 'gr3x_hdf_pwa_slots_v1';
@@ -677,6 +677,7 @@
     function renderFilters() {
       const counts = {
         all: recipes.length,
+        mine: recipes.filter(r => r.category === 'mine').length,
         hdf: recipes.filter(r => r.hdfFit === 'best').length,
         negative: recipes.filter(r => r.category === 'negative').length,
         positive: recipes.filter(r => r.category === 'positive').length,
@@ -685,6 +686,7 @@
       };
       const tabs = [
         { id: 'all', label: `全部 (${counts.all})` },
+        { id: 'mine', label: `⭐ 我的專屬 (${counts.mine})` },
         { id: 'hdf', label: `🔥 HDF 絕配 (${counts.hdf})` },
         { id: 'negative', label: `負片 (${counts.negative})` },
         { id: 'positive', label: `正片 (${counts.positive})` },
@@ -704,7 +706,7 @@
       const q = searchQuery.trim().toLowerCase();
       const list = recipes.filter(r => {
         if (activeFilter === 'hdf' && r.hdfFit !== 'best') return false;
-        if (['negative', 'positive', 'bw', 'other'].includes(activeFilter) && r.category !== activeFilter) return false;
+        if (['mine', 'negative', 'positive', 'bw', 'other'].includes(activeFilter) && r.category !== activeFilter) return false;
         if (q && !`${r.name} ${r.tag} ${r.effect} ${r.desc} ${r.wb} ${r.hdfNote}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -891,6 +893,11 @@
               <div class="wb-line"><span style="color:var(--muted)">測光模式</span><span>${r.metering || '多重測光'}</span></div>
             </div>
           </div>
+          ${Array.isArray(r.wbPresets) && r.wbPresets.length ? `
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px;">
+              ${r.wbPresets.map(w => `<span style="padding:4px 8px;border-radius:7px;background:var(--secondary);font-size:12px;font-family:ui-monospace,monospace;color:var(--text);">${w}</span>`).join('')}
+            </div>
+          ` : ''}
         </div>
 
         <div class="grid-2">

@@ -1,8 +1,8 @@
-const CACHE_NAME = 'gr3x-hdf-recipes-v12';
+const CACHE_NAME = 'gr3x-hdf-recipes-v13';
 const ASSETS = [
   './',
   './index.html',
-  './recipes.js?v=12',
+  './recipes.js?v=13',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

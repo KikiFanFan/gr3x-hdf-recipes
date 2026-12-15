@@ -502,10 +502,10 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="./recipes.js?v=12"></script>
+  <script src="./recipes.js?v=13"></script>
   <script>
     const DEFAULT_RECIPES = window.DEFAULT_RECIPES || [];
-    const DEFAULT_SLOTS = { U1: 'my-u1-leica-pos', U2: 'my-u2-fuji-pos', U3: 'my-u3-reggie-neg' };
+    const DEFAULT_SLOTS = { U1: 'reggie-neg', U2: 'bennet-800', U3: 'b-w-film' };
     const K_CUSTOM = 'gr3x_hdf_pwa_custom_v4';
     const K_OLD = 'gr3x_hdf_pwa_recipes_v1';
     const K_SLOTS = 'gr3x_hdf_pwa_slots_v1';
@@ -601,8 +601,11 @@
     let customRecipes = loadCustomRecipes();
     let recipes = [...customRecipes, ...DEFAULT_RECIPES];
     let slots = JSON.parse(localStorage.getItem(K_SLOTS) || 'null') || JSON.parse(JSON.stringify(DEFAULT_SLOTS));
-    // Remap legacy bw-film id to b-w-film if needed
-    Object.keys(slots).forEach(k => { if (slots[k] === 'bw-film') slots[k] = 'b-w-film'; });
+    // Remap legacy bw-film id to b-w-film and fallback if a slot references a removed recipe
+    Object.keys(slots).forEach(k => {
+      if (slots[k] === 'bw-film') slots[k] = 'b-w-film';
+      if (!recipes.some(r => r.id === slots[k])) slots[k] = DEFAULT_SLOTS[k];
+    });
 
     let activeFilter = 'all';
     let searchQuery = '';
@@ -677,7 +680,6 @@
     function renderFilters() {
       const counts = {
         all: recipes.length,
-        mine: recipes.filter(r => r.category === 'mine').length,
         hdf: recipes.filter(r => r.hdfFit === 'best').length,
         negative: recipes.filter(r => r.category === 'negative').length,
         positive: recipes.filter(r => r.category === 'positive').length,
@@ -686,7 +688,6 @@
       };
       const tabs = [
         { id: 'all', label: `全部 (${counts.all})` },
-        { id: 'mine', label: `⭐ 我的專屬 (${counts.mine})` },
         { id: 'hdf', label: `🔥 HDF 絕配 (${counts.hdf})` },
         { id: 'negative', label: `負片 (${counts.negative})` },
         { id: 'positive', label: `正片 (${counts.positive})` },
@@ -706,7 +707,7 @@
       const q = searchQuery.trim().toLowerCase();
       const list = recipes.filter(r => {
         if (activeFilter === 'hdf' && r.hdfFit !== 'best') return false;
-        if (['mine', 'negative', 'positive', 'bw', 'other'].includes(activeFilter) && r.category !== activeFilter) return false;
+        if (['negative', 'positive', 'bw', 'other'].includes(activeFilter) && r.category !== activeFilter) return false;
         if (q && !`${r.name} ${r.tag} ${r.effect} ${r.desc} ${r.wb} ${r.hdfNote}`.toLowerCase().includes(q)) return false;
         return true;
       });

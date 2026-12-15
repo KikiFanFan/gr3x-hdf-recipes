@@ -9,19 +9,20 @@ window.DEFAULT_RECIPES = [
     "hdfNote": "高對比 (+3) 搭配微收高光 (-1) 與柔和陰影 (-2)，白平衡偏藍綠 (G2 B2)，晴天湖景、藍天白雲與旅行街拍開 HDF 特別通透立體。",
     "desc": "出自 IG @rai.ricoh（Trip / GR IV 配方），清透帶微藍綠調的旅行正片風格。",
     "photos": [
-      "./photos/rai-trip-1.jpg"
+      "./photos/rai-trip-1.jpg",
+      "./photos/rai-trip-card.jpg"
     ],
     "sourceUrl": "https://www.instagram.com/rai.ricoh/",
     "params": {
-      "飽和度": "+1",
-      "色相": "0",
-      "明暗調整": "-1",
-      "對比度": "+3",
-      "對比度(高光)": "-1",
-      "對比度(陰影)": "-2",
-      "銳利度": "0",
-      "陰影": "0",
-      "清晰度": "0"
+      "sat": 1,
+      "hue": 0,
+      "key": -1,
+      "con": 3,
+      "conH": -1,
+      "conS": -2,
+      "sharp": 0,
+      "shade": 0,
+      "clarity": 0
     },
     "wb": "自動白平衡 (AWB)",
     "wbAB": -2,

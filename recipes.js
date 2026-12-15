@@ -1,5 +1,37 @@
 window.DEFAULT_RECIPES = [
   {
+    "id": "rai-trip-positive",
+    "name": "rai.ricoh · Trip Positive Film",
+    "tag": "IG 蒐集 · 清透藍綠正片",
+    "category": "positive",
+    "effect": "正片 (Positive Film)",
+    "hdfFit": "best",
+    "hdfNote": "高對比 (+3) 搭配微收高光 (-1) 與柔和陰影 (-2)，白平衡偏藍綠 (G2 B2)，晴天湖景、藍天白雲與旅行街拍開 HDF 特別通透立體。",
+    "desc": "出自 IG @rai.ricoh（Trip / GR IV 配方），清透帶微藍綠調的旅行正片風格。",
+    "photos": [
+      "./photos/rai-trip-1.jpg"
+    ],
+    "sourceUrl": "https://www.instagram.com/rai.ricoh/",
+    "params": {
+      "飽和度": "+1",
+      "色相": "0",
+      "明暗調整": "-1",
+      "對比度": "+3",
+      "對比度(高光)": "-1",
+      "對比度(陰影)": "-2",
+      "銳利度": "0",
+      "陰影": "0",
+      "清晰度": "0"
+    },
+    "wb": "自動白平衡 (AWB)",
+    "wbAB": -2,
+    "wbGM": 2,
+    "hl": "開 (On)",
+    "sh": "關 (Off)",
+    "ev": "+0.2 (GR IIIx 可設 +1/3)",
+    "metering": "多重測光"
+  },
+  {
     "id": "reggie-neg",
     "name": "Reggie's Color Negative",
     "tag": "Analog 膠片系列",
